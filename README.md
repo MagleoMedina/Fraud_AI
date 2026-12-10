@@ -1,93 +1,69 @@
-# Fraud_AI 💳
+# Fraud AI
 
-Este proyecto implementa un sistema de detección de fraude en transacciones bancarias utilizando una red neuronal multicapa (MLP) desarrollada desde cero en NumPy. Incluye generación de datos sintéticos, entrenamiento, evaluación y visualización de resultados.
+Detección de fraude en transacciones bancarias con una red neuronal multicapa (MLP) implementada **desde cero en NumPy**. Incluye generación de datos sintéticos, entrenamiento, evaluación y gráficos de resultados.
 
-## Estructura del Proyecto
+## Funcionalidades
 
-```
-├── entrenar.py
-├── generador_dataset.py
-├── main.py
-├── mlp.py
-├── README.md
-├── dataset/
-│   ├── dataset40.csv
-│   └── dataset60.csv
-├── graphics/
-│   ├── curvas_aprendizaje.png
-│   ├── grafico_matriz_confusion.png
-│   ├── grafico_reporte_clasificacion.png
-│   └── grafico_transacciones_barras.png
-├── metrics/
-│   └── metricas_entrenamiento.npz
-├── models/
-│   ├── modelo_mlp.npz
-│   └── scaler.pkl
-```
+- Generación de un dataset sintético balanceado (`generador_dataset.py`).
+- MLP con 6 entradas, dos capas ocultas (10 y 6 neuronas), activación ReLU y salida sigmoide.
+- Entrenamiento con entropía cruzada durante 1500 épocas (`entrenar.py`).
+- Evaluación con matriz de confusión, precisión, recall y F1 (`main.py`).
+- Gráficos de curvas de aprendizaje y comparación de fraude real vs detectado.
 
-## Descripción de Archivos
+## Stack
 
-- **mlp.py**: Implementación de la red neuronal multicapa (MLP) y utilidades para guardar/cargar modelos, métricas y scaler.
-- **generador_dataset.py**: Genera datasets sintéticos balanceados para entrenamiento y prueba.
-- **entrenar.py**: Entrena el modelo MLP con el dataset de entrenamiento, guarda el modelo, el scaler y las métricas.
-- **main.py**: Evalúa el modelo entrenado sobre el dataset de prueba, genera reportes y gráficos de desempeño.
-- **dataset/**: Contiene los datasets generados (`dataset60.csv` para entrenamiento y `dataset40.csv` para prueba).
-- **models/**: Almacena el modelo entrenado (`modelo_mlp.npz`) y el scaler (`scaler.pkl`).
-- **metrics/**: Guarda el historial de pérdida y exactitud del entrenamiento.
-- **graphics/**: Carpeta donde se guardan los gráficos generados.
-
-## Cómo ejecutar el proyecto
-
-### 1. Generar los datasets (opcional)
-
-Por defecto, `entrenar.py` genera los datasets si no existen. Si deseas generarlos manualmente:
-
-python generador_dataset.py
-
-
-### 2. Entrenar el modelo
-
-Esto entrenará la red neuronal, guardará el modelo, el scaler y las métricas de entrenamiento.
-
-python entrenar.py
-
-### 3. Evaluar el modelo y generar gráficos
-
-Esto carga el modelo y el scaler entrenados, evalúa sobre el conjunto de prueba y genera gráficos de desempeño.
-
-python main.py
-
-
-## Resultados y Visualizaciones
-
-- **curvas_aprendizaje.png**: Muestra la evolución de la pérdida y la exactitud durante el entrenamiento.
-- **grafico_matriz_confusion.png**: Matriz de confusión sobre el conjunto de prueba.
-- **grafico_reporte_clasificacion.png**: Precisión, recall y F1-score por clase.
-- **grafico_transacciones_barras.png**: Comparación de fraudes y transacciones legítimas reales vs detectadas.
-
-## Detalles Técnicos
-
-- **Red neuronal**: 6 entradas, dos capas ocultas (10 y 6 neuronas), activación ReLU, salida sigmoide.
-- **Entrenamiento**: 1500 épocas, función de pérdida cross-entropy.
-- **Normalización**: Se utiliza `StandardScaler` de scikit-learn.
-- **Balanceo de clases**: Sobremuestreo manual de fraudes en la generación del dataset.
-
-## Requisitos
-
-- Python 3.12.10 o superior
-- numpy
+- Python 3.12+
+- NumPy (red y álgebra)
 - pandas
-- scikit-learn
-- matplotlib
+- scikit-learn (`StandardScaler`, métricas)
+- Matplotlib
 - joblib
 
-Instala los requisitos con:
+## Estructura
 
+```
+generador_dataset.py   # crea dataset40.csv y dataset60.csv
+entrenar.py            # entrena y guarda modelo + scaler + métricas
+main.py                # evalúa el modelo y genera reportes
+mlp.py                 # implementación de la MLP y serialización
+dataset/               # datos generados (60% train, 40% test)
+models/                # modelo_mlp.npz y scaler.pkl
+metrics/               # historial de pérdida y exactitud
+graphics/              # curvas, matriz de confusión, reporte, barras
+```
+
+## Instalación
+
+```bash
 pip install numpy pandas scikit-learn matplotlib joblib
+```
 
-## Créditos
+## Ejecución
 
-Hector Tovar
-Magleo Medina
+```bash
+# 1. generar datos
+python generador_dataset.py
 
----
+# 2. entrenar (guarda models/ y metrics/)
+python entrenar.py
+
+# 3. evaluar y graficar
+python main.py
+```
+
+## Modelo
+
+| Elemento | Valor |
+| --- | --- |
+| Entradas | 6 |
+| Capas ocultas | 10 y 6 neuronas, ReLU |
+| Salida | 1 neurona, sigmoide |
+| Pérdida | cross-entropy |
+| Épocas | 1500 |
+| Normalización | `StandardScaler` |
+
+## Notas
+
+- El dataset es sintético: sirve para estudiar el algoritmo, no para evaluar un banco real.
+- El sobremuestreo de fraudes se hace al generar el dataset, no durante el entrenamiento.
+- Los artefactos (`models/`, `metrics/`, gráficos) se generan al ejecutar los scripts.
